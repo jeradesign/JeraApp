@@ -1,0 +1,84 @@
+package com.jera.debug;
+
+import java.awt.*;
+import java.awt.event.*;
+import java.io.*;
+
+import com.jera.awt.YesNoDialog;
+import com.jera.io.*;
+
+public class Console
+{
+	protected static Console theConsole = null;
+
+	public static void setupConsole(String dumpFilePrefix)
+	{
+		try {
+			if (theConsole == null) {
+				theConsole = new Console(dumpFilePrefix);
+				System.setOut(theConsole.getPrintStream());
+				System.setErr(theConsole.getPrintStream());
+	//			System.setIn( TODO: add input support );
+			}
+		}
+		catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	protected Frame theFrame;
+	protected TextArea theTextArea;
+	protected OutputStream outFileStream;
+	protected OutputStream outConsoleStream;
+	protected PrintStream outPrintStream;
+	
+	public class ConsoleOutputStream extends OutputStream
+	{
+		public void write(int b)
+		{
+			lazyCreateFrame();
+			theTextArea.append(String.valueOf((char) b));
+		}
+		
+		public void write(byte[] b, int offset, int length)
+		{
+			lazyCreateFrame();
+			theTextArea.append(new String(b, offset, length));
+		}
+		
+		private final void lazyCreateFrame()
+		{
+			if (theFrame == null) {
+				theFrame = new Frame("Console");
+				theFrame.setSize(512,400);
+				theTextArea = new TextArea();
+				theFrame.add(theTextArea, "Center");
+				theFrame.addWindowListener(new WindowAdapter() {
+					public void windowClosing(WindowEvent e) {
+						YesNoDialog ynd =
+							new YesNoDialog(theFrame,
+								"Force quit? (Changes will be lost!)", true);
+						ynd.show();
+						if (ynd.getResult())
+							System.exit(0);
+					}
+				});
+				theFrame.show();
+			}
+		}
+	}
+	
+	public PrintStream getPrintStream()
+	{
+		return outPrintStream;
+	}
+	
+	public Console(String dumpFilePrefix) throws IOException
+	{
+		outFileStream = new FileOutputStream(dumpFilePrefix + "Console.txt");
+		outConsoleStream = new ConsoleOutputStream();
+		SplitterOutputStream sos =
+			new SplitterOutputStream(outFileStream, outConsoleStream);
+		outPrintStream = new PrintStream(sos);
+	}
+}

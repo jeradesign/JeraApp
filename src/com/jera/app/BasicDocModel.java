@@ -30,6 +30,7 @@ public abstract class BasicDocModel implements IDocModel
 {
 	private Vector windowList = new Vector();
 	private boolean modifiedFlag = false;
+	private File theFile;
 	
 	public Enumeration listDocWindows()
 	{
@@ -97,10 +98,7 @@ public abstract class BasicDocModel implements IDocModel
 	{
 		theFile = newFile;
 	}
-	
-	
-	private File theFile;
-	
+		
 	public void save() throws IOException, CancelledException
 	{
 		if (getFile() == null) {

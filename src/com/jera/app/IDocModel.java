@@ -34,4 +34,5 @@ public interface IDocModel
 	public void export(OutputStream os, String mimeType);
 	public boolean isModified();
 	public File getFile();
+	public String getWindowTitle();
 }

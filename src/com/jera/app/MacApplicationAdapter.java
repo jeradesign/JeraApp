@@ -34,10 +34,7 @@ public class MacApplicationAdapter implements ApplicationListener {
 	}
 
 	public void handleOpenApplication(ApplicationEvent event) {
-		if (jeraApp instanceof DocApplication) {
-			DocApplication docApplication = (DocApplication) jeraApp;
-			docApplication.newDocument();
-		}
+		// treat as non-event, since app creates new window on startup already.
 	}
 
 	public void handleOpenFile(ApplicationEvent event) {

@@ -99,12 +99,15 @@ public class Console
 	{
 		windowName = dumpFilePrefix;
 		outConsoleStream = new ConsoleOutputStream();
+		String consoleFileName = dumpFilePrefix + "Console.txt";
 
 		try {
-			outFileStream = new FileOutputStream(dumpFilePrefix + "Console.txt");
+			outFileStream = new FileOutputStream(consoleFileName);
 		}
 		catch (IOException ioe) {
 			outPrintStream = new PrintStream(outConsoleStream);
+			outPrintStream.println("Could not create file " + consoleFileName
+					+ " in directory " + System.getProperty("user.dir"));
 			ioe.printStackTrace(outPrintStream);
 			return;
 		}

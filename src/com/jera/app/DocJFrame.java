@@ -24,6 +24,7 @@ public class DocJFrame extends JFrame implements DocWindow
 	private void initialize(Document aDoc)
 	{
 		theDoc = aDoc;
+		createMenuBar();
 		System.out.println("Adding WindowListener");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter() {
@@ -38,6 +39,37 @@ public class DocJFrame extends JFrame implements DocWindow
 	public Document getDocument()
 	{
 		return theDoc;
+	}
+	
+	public void createMenuBar()
+	{
+		JMenuBar mbar = new JMenuBar();
+
+		JMenu fileMenu = new JMenu("File");
+		JMenuItem newItem = new JMenuItem("New");
+		JMenuItem openItem = new JMenuItem("Open");
+		JMenuItem closeItem = new JMenuItem("Close");
+		JMenuItem saveItem = new JMenuItem("Save");
+		JMenuItem quitItem = new JMenuItem("Quit");
+		fileMenu.add(newItem);
+		fileMenu.add(openItem);
+		fileMenu.add(closeItem);
+		fileMenu.add(saveItem);
+		fileMenu.add(quitItem);
+		mbar.add(fileMenu);
+		
+		JMenu editMenu = new JMenu("Edit");
+		JMenuItem undoItem = new JMenuItem("Undo");
+		JMenuItem cutItem = new JMenuItem("Cut");
+		JMenuItem copyItem = new JMenuItem("Copy");
+		JMenuItem pasteItem = new JMenuItem("Paste");
+		editMenu.add(undoItem);
+		editMenu.add(cutItem);
+		editMenu.add(copyItem);
+		editMenu.add(pasteItem);
+		mbar.add(editMenu);
+		
+		setJMenuBar(mbar);
 	}
 	
 	public boolean requestClose()

@@ -8,6 +8,7 @@ public class TextDocWindow extends DocJFrame
 	TextDocument theDocument;
 	JScrollPane theScrollPane;
 	JTextPane theEditorPane;
+
 	public TextDocWindow(TextDocument doc, String title)
 	{
 		super(doc, title);
@@ -15,7 +16,6 @@ public class TextDocWindow extends DocJFrame
 		this.setSize(640, 480);
 		theEditorPane = new JTextPane(doc);
 		theScrollPane = new JScrollPane(theEditorPane);
-		theEditorPane.insertComponent(new JButton("Hello"));
 		this.getContentPane().add(theScrollPane);
 	}
 	

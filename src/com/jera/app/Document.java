@@ -9,4 +9,5 @@ public interface Document
 	public boolean closeWindow(DocWindow w);
 	public void windowClosed(DocWindow w);
 	public void saveDocument();
+	public boolean isDirty();
 }

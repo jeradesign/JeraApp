@@ -1,20 +1,29 @@
 import java.awt.*;
+import java.io.*;
 import java.util.Enumeration;
 
 import com.sun.java.swing.*;
+import com.sun.java.swing.event.*;
+import com.sun.java.swing.text.*;
 
 import com.jera.app.*;
 import com.jera.util.SingletonEnumeration;
 
-public class TextDocument extends com.sun.java.swing.text.DefaultStyledDocument implements Document
+public class TextDocument extends DefaultStyledDocument implements com.jera.app.Document
 {
 	private TextDocWindow theWin;
 	private boolean dirty = false;
 	private Application theApp;
+	private EditorKit theKit = new StyledEditorKit();
 	
 	public TextDocument(Application app)
 	{
 		theApp = app;
+		addDocumentListener(new DocumentListener() {
+			public void changedUpdate(DocumentEvent e) { dirty = true; }
+			public void insertUpdate(DocumentEvent e) { dirty = true; }
+			public void removeUpdate(DocumentEvent e) { dirty = true; }
+		});
 	}
 	
 	public Enumeration getDocWindows()
@@ -72,7 +81,19 @@ public class TextDocument extends com.sun.java.swing.text.DefaultStyledDocument 
 	
 	public void saveDocument()
 	{
-		System.out.println("Saving document..... NOT!");
+		try {
+			FileWriter fw = new FileWriter("foo");
+			theKit.write(fw, this,  0, getLength());
+			fw.close();
+			}
+		catch (IOException e) {
+			JOptionPane.showMessageDialog(null, "Couldn't save file: " + e,
+				"Error Saving File", JOptionPane.ERROR_MESSAGE);
+		}
+		catch (BadLocationException e) {
+			JOptionPane.showMessageDialog(null, "Attempted to save from bad location in document.",
+				"Error Saving File", JOptionPane.ERROR_MESSAGE);
+		}
 	}
 	
 	public void windowClosed(DocWindow w)
@@ -80,5 +101,10 @@ public class TextDocument extends com.sun.java.swing.text.DefaultStyledDocument 
 		if (w == theWin)
 			theWin = null;
 		theApp.removeWindow(w);
+	}
+	
+	public boolean isDirty()
+	{
+		return dirty;
 	}
 }

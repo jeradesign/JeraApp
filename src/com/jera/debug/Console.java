@@ -10,7 +10,10 @@ import com.jera.io.*;
 public class Console
 {
 	protected static Console theConsole = null;
-
+	public static void setupConsole(String dumpFilePrefix, Font font) {
+		setupConsole(dumpFilePrefix);
+		theConsole.setFont(font);
+	}
 	public static void setupConsole(String dumpFilePrefix)
 	{
 		try {
@@ -31,7 +34,16 @@ public class Console
 	protected OutputStream outFileStream;
 	protected OutputStream outConsoleStream;
 	protected PrintStream outPrintStream;
-	
+	protected Font theFont;
+		
+	public void setFont(Font newFont) {
+		if (theFrame == null) {
+			theFont = newFont;
+		}
+		else {
+			theTextArea.setFont(newFont);
+		}
+	}
 	public class ConsoleOutputStream extends OutputStream
 	{
 		public void write(int b)
@@ -44,14 +56,18 @@ public class Console
 		{
 			lazyCreateFrame();
 			theTextArea.append(new String(b, offset, length));
-		}
-		
+		}		
+	}
+	
 		private final void lazyCreateFrame()
 		{
 			if (theFrame == null) {
 				theFrame = new Frame(windowName + " Console");
 				theFrame.setSize(512,400);
 				theTextArea = new TextArea();
+				if (theFont != null) {
+					theTextArea.setFont(theFont);
+				}
 				theFrame.add(theTextArea, "Center");
 				theFrame.addWindowListener(new WindowAdapter() {
 					public void windowClosing(WindowEvent e) {
@@ -71,8 +87,7 @@ public class Console
 				theFrame.show();
 			}
 		}
-	}
-	
+
 	public PrintStream getPrintStream()
 	{
 		return outPrintStream;

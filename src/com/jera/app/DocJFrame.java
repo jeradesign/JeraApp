@@ -1,3 +1,13 @@
+/* $Id$ */
+ 
+/*
+ * Copyright (c) 1998 John Brewer dba Jera Design
+ *
+ * You may use and redistribute this software under the terms
+ * of the Perl Artistic License. See the file "readme.txt" that
+ * came with this source distribution for details.
+ */
+
 package com.jera.app;
 
 import java.awt.*;
@@ -75,10 +85,10 @@ public class DocJFrame extends JFrame implements DocWindow
 	public boolean requestClose()
 	{
 		System.out.println("inside of requestClose()");
-		if (theDoc.closeWindow(this)) {
+		if (theDoc.closeDocWindow(this)) {
 			System.out.println("Closing Frame...");
 			this.dispose();
-			theDoc.windowClosed(this);
+			theDoc.onDocWindowClosed(this);
 			return true;
 		}
 		else {

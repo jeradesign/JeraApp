@@ -1,0 +1,119 @@
+/* $Id$ */
+ 
+/*
+ * Copyright (c) 1998 John Brewer dba Jera Design
+ *
+ * You may use and redistribute this software under the terms
+ * of the Perl Artistic License. See the file "readme.txt" that
+ * came with this source distribution for details.
+ */
+ 
+package com.jera.app;
+
+import java.awt.*;
+import java.io.*;
+import java.util.Enumeration;
+import java.util.Vector;
+
+import com.sun.java.swing.*;
+
+import com.jera.app.*;
+import com.jera.util.*;
+
+/**
+ * A simple implementation of the JeraApp Document interface.
+ *
+ * @author John Brewer
+ * @version $Revision$, $Date$
+ */
+public class BasicDocument implements Document
+{
+	private Vector windowList = new Vector();
+	private boolean modifiedFlag = false;
+	private DocApplication theApp;
+	
+	public BasicDocument(DocApplication app)
+	{
+		theApp = app;
+	}
+	
+	public Enumeration listDocWindows()
+	{
+		return new VectorEnumeration(windowList);
+	}
+	
+	public void addDocWindow(DocWindow window)
+	{
+		windowList.addElement(window);
+		theApp.addDocWindow(window);
+	}
+	
+	public void removeDocWindow(DocWindow window)
+	{
+		windowList.removeElement(window);
+		theApp.removeDocWindow(window);
+	}
+	
+	public DocWindow createDocWindow()
+	{
+		DocWindow win;
+
+		win = doCreateDocWindow();
+		addDocWindow(win);
+		return win;
+	}
+	
+	protected DocWindow doCreateDocWindow()
+	{
+		DocJFrame win;
+		win = new DocJFrame(this, "Basic Document");	// override to something useful!
+		win.show();
+		return win;
+	}
+	
+	public boolean closeDocWindow(DocWindow w)
+	{
+		if (/* w == theWin && */ isModified()) {
+            String string1 = "Save";
+            String string2 = "Discard";
+            String string3 = "Cancel";
+            Object[] options = {string1, string2, string3};
+            switch (JOptionPane.showOptionDialog((Frame) w,
+                            "Save changes before closing?",
+                            "Save Changes?",
+                            JOptionPane.YES_NO_CANCEL_OPTION,
+                            JOptionPane.QUESTION_MESSAGE,
+                            null,
+                            options,
+                            string3)) {
+			case JOptionPane.YES_OPTION:
+				saveDocument();
+				return true;
+			case JOptionPane.NO_OPTION:
+				return true;
+			default:
+				return false;
+			}
+		}
+		return true;
+	}
+	
+	public void saveDocument()
+	{
+	}
+	
+	public void onDocWindowClosed(DocWindow w)
+	{
+		removeDocWindow(w);
+	}
+	
+	public void modified()
+	{
+		modifiedFlag = true;
+	}
+	
+	public boolean isModified()
+	{
+		return modifiedFlag;
+	}
+}

@@ -1,20 +1,32 @@
+/* $Id$ */
+ 
+/*
+ * Copyright (c) 1998 John Brewer dba Jera Design
+ *
+ * You may use and redistribute this software under the terms
+ * of the Perl Artistic License. See the file "readme.txt" that
+ * came with this source distribution for details.
+ */
+
 package com.jera.app;
 
 import java.awt.Window;
 import java.util.Enumeration;
 
+import com.sun.java.swing.*;
+
 import com.jera.util.SingletonEnumeration;
 
 public abstract class SDIApplication extends DocApplication
 {
-	public Document theDoc = null;
-	public DocWindow theWin = null;
-	
+	private Document theDoc;
+	private DocWindow theWin;
+
 	public Document newDocument()
 	{
 		if (theDoc == null || theWin == null) {
-			theDoc = onNewDocument();
-			theWin = theDoc.newWindow();
+			theDoc = doCreateDocument();
+			theWin = theDoc.createDocWindow();
 			return theDoc;
 		}
 		else {
@@ -24,7 +36,7 @@ public abstract class SDIApplication extends DocApplication
 	
 	public Document openDocument()
 	{
-		return onOpenDocument();
+		return doOpenDocument();
 	}
 	
 	public Enumeration listDocuments()
@@ -37,6 +49,17 @@ public abstract class SDIApplication extends DocApplication
 		return new SingletonEnumeration(theWin);
 	}
 	
-	abstract protected Document onNewDocument();
-	abstract protected Document onOpenDocument();
+	protected Document doCreateDocument()
+	{
+		return new BasicDocument(this);	// override with something more interesting!
+	}
+	protected Document doOpenDocument()
+	{
+		return new BasicDocument(this); // override with something more interesting!
+	}
+	
+	protected void doReportError(String s)
+	{
+		JOptionPane.showMessageDialog(null, s);
+    }
 }

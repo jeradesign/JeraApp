@@ -23,6 +23,7 @@ import java.io.*;
  * <LI>Close window when asked to do so.
  * (Close should follow standard window closing policy.)
  * <LI>Keep track of the associated Document.
+ * <LI>Maintain its menubar.
  * </UL>
  * 
  * @author John Brewer
@@ -41,4 +42,20 @@ public interface IDocWindow
 	public File askSaveFileName() throws CancelledException;
 
 	public IDocModel getDocModel();
+	
+	/**
+	 *	Create the initial menubar, along with any listeners needed
+	 *	to keep it current.
+	 */
+	public void createMenuBar();
+
+	/**
+	 *	Rebuild the menubar.  The text of the menus should
+	 *	reflect the current state of the IDocView.  Applications may
+	 *	wish to register appropriate listeners to call rebuildMenus
+	 *	as the state of the current IDocView changes.
+	 */
+	public void rebuildMenuBar();
+
+	public IDocView getActiveDocView();
 }

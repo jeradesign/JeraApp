@@ -43,32 +43,29 @@ import com.jera.awt.Splash;
  */
 public abstract class Application
 {
+	/** Used to measure application startup time. */
 	private static long bootTime = System.currentTimeMillis();
-	/**
-	 * the application preferences
-	 */
+
+	/** The application preference object. */
 	private Properties appPrefs;
 	
-	/**
-	 * reference to the (single) application object
-	 */
+	/** Reference to the (single) application object */
 	private static Application theApplication = null;
 
-	/**
-	 * Vector containing references to all singleton objects
-	 */
+	/** Vector containing references to all singleton objects */
 	private static Vector singletonRegistry = new Vector();
 
-	/**
-	 *	Instance of splash screen for later hiding.
-	 */
+	/** Instance of splash screen for later hiding. */
 	private Window splashScreen;
 	
-	/**
-	 * Constructor.
-	 */
-	public Application()
+	private final String m_appName;
+	private final String m_appVersion;
+
+	public Application(String appName, String version)
 	{
+		m_appName = appName;
+		m_appVersion = version;
+		
 		showSplash("Starting Up...");
 		theApplication = this;
 	}
@@ -81,12 +78,12 @@ public abstract class Application
 
 	public void showAbout(Frame parent)
 	{
-		createSplash("click mouse to continue", parent).show();
+		createSplash("Click mouse to continue.", parent).show();
 	}
 	
 	public Window createSplash(String message, Frame parent)
 	{
-		return new Splash(getShortName(), message, parent);
+		return new Splash(getName(), getVersion(), message, parent);
 	}
 
 	/**
@@ -152,13 +149,19 @@ public abstract class Application
 		System.exit(0);
 	}
 	
-	public abstract String getName();
-		
-	public abstract String getShortName();
-		
+	public String getName()
+	{
+		return m_appName;
+	}		
+
+	public String getVersion()
+	{
+		return m_appVersion;
+	}		
+
 	public String getPrefsFileName()
 	{
-		return getShortName() + ".prefs";
+		return getName() + ".prefs";
 	}
 
 	/**
@@ -224,6 +227,17 @@ public abstract class Application
 		return appPrefs.getProperty(key);
 	}
 	
+	/*
+	 *	Get the application's Properties.
+	 *	Here solely for the use of com.jera.auth.License,
+	 *	which needs a Properties object to load and store
+	 *	a license certificate.
+	 */
+	protected Properties getAppProperties()
+	{
+		return appPrefs;
+	}
+	
 	public String getPreference(String key, String defaultValue)
 	{
 		return appPrefs.getProperty(key, defaultValue);
@@ -275,5 +289,21 @@ if (false) {
 		else {
 			t.printStackTrace();
 		}
+	}
+	
+	/**
+	 *	Static convenience method for Application.getApplication().getName();
+	 */
+	public static String getAppName()
+	{
+		return Application.getApplication().getName();
+	}
+	
+	/**
+	 *	Static convenience method for Application.getApplication().getVersion();
+	 */
+	public static String getAppVersion()
+	{
+		return Application.getApplication().getVersion();
 	}
 }

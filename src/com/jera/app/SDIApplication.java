@@ -22,6 +22,11 @@ public abstract class SDIApplication extends DocApplication
 	private IDocModel theDoc;
 	private IDocWindow theWin;
 
+	public SDIApplication(String appName, String version)
+	{
+		super(appName, version);
+	}
+
 	public IDocModel newDocument()
 	{
 		if (theDoc == null || theWin == null) {

@@ -61,13 +61,7 @@ public abstract class BasicDocModel implements IDocModel
 		return win;
 	}
 	
-	protected IDocWindow doCreateDocWindow()
-	{
-		DocJFrame win;
-		win = new DocJFrame(this, "Basic Document");	// override to something useful!
-		win.show();
-		return win;
-	}
+	protected abstract IDocWindow doCreateDocWindow();
 	
 	public void onDocWindowClosed(IDocWindow w) throws IOException, CancelledException
 	{

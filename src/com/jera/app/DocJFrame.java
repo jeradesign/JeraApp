@@ -16,7 +16,7 @@ import java.io.*;
 
 import javax.swing.*;	// package name du jour
 
-public class DocJFrame extends JFrame implements IDocWindow
+public abstract class DocJFrame extends JFrame implements IDocWindow
 {
 	private IDocModel theDoc;
 

@@ -103,16 +103,6 @@ public class MessageDialog extends Frame
 			}
 		});
 		this.pack();
-		this.centerWindow();
-	}
-
-	public void centerWindow()
-	{
-		Rectangle dialogSize = this.getBounds();
-		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-		int x = (screenSize.width - dialogSize.width) / 2;
-		int y = (screenSize.height - dialogSize.height) / 2;
-		
-		setBounds(x, y, dialogSize.width, dialogSize.height);
+		AWTUtils.centerComponentOnParent(this, null);
 	}
 }

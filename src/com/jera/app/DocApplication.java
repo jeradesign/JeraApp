@@ -43,6 +43,12 @@ public abstract class DocApplication extends Application
 	
 	abstract public IDocModel openDocument();
 
+	public DocApplication(String appName, String version)
+	{
+		super(appName, version);
+	}
+
+
 	/* Documents know how to save and close themselves */
 	
 	public void closeAllWindows() throws IOException, CancelledException
@@ -111,6 +117,11 @@ public abstract class DocApplication extends Application
 	public void beginApplication()
 	{
 		super.beginApplication();
+		doCreateInitialDocument();
+	}
+
+	protected void doCreateInitialDocument()
+	{
 		newDocument();
 	}
 	

@@ -46,8 +46,9 @@ public class AWTTestCase extends TestCase
 	 */
 	public static void assertIsReasonableSize(Component c)
 	{
-		if (c.getHeight() < MINIMUM_REASONABLE_HEIGHT
-			|| c.getWidth() < MINIMUM_REASONABLE_WIDTH) {
+		Dimension size = c.getSize();
+		if (size.height < MINIMUM_REASONABLE_HEIGHT
+			|| size.width < MINIMUM_REASONABLE_WIDTH) {
 			fail("Component " + c + " is not a reasonable size!");
 		}
 	}

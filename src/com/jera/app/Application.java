@@ -244,9 +244,11 @@ public abstract class Application
 		if (startingUp && splashScreen != null) {
 			splashScreen.dispose();
 			splashScreen = null;
+if (false) {
 			System.out.println(System.getProperty("java.vendor") + " " +
 				System.getProperty("java.version") + " Startup Time: " +
 				(System.currentTimeMillis() - bootTime));
+}
 			startingUp = false;
 		}
 	}

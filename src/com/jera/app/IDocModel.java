@@ -27,7 +27,6 @@ public interface IDocModel
 	public IDocWindow createDocWindow();
 	public void addDocWindow(IDocWindow w);
 	public void removeDocWindow(IDocWindow w) throws IOException, CancelledException;
-	public void onPrint();
 //	public void loadDocument();
 	public void save() throws IOException, CancelledException;
 	public void saveAs(File f) throws IOException;

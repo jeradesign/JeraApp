@@ -306,4 +306,8 @@ if (false) {
 	{
 		return Application.getApplication().getVersion();
 	}
+
+	public boolean isSplashShowing() {
+		return splashScreen != null;
+	}
 }

@@ -157,7 +157,13 @@ if (false) {
 	
 	public void paint(Graphics g)
 	{
-		Application.getApplication().hideSplash();
+		if (Application.getApplication().isSplashShowing()) {
+			SwingUtilities.invokeLater(new Runnable() {
+				public void run() {
+					Application.getApplication().hideSplash();
+				}
+			});
+		}
 		super.paint(g);
 	}
 }

@@ -35,4 +35,6 @@ public interface IDocModel
 	boolean isModified();
 	File getFile();
 	String getWindowTitle();
+	String getTitle();
+	void setTitle(String theTitle);
 }

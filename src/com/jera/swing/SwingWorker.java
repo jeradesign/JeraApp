@@ -1,3 +1,5 @@
+package com.jera.swing;
+
 import javax.swing.SwingUtilities;
 
 /**

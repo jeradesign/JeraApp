@@ -19,7 +19,7 @@ public class Console
 				System.setOut(theConsole.getPrintStream());
 				System.setErr(theConsole.getPrintStream());
 	//			System.setIn( TODO: add input support );
-			}
+			}			 
 		}
 		catch (IOException e) {
 			e.printStackTrace();
@@ -55,12 +55,17 @@ public class Console
 				theFrame.add(theTextArea, "Center");
 				theFrame.addWindowListener(new WindowAdapter() {
 					public void windowClosing(WindowEvent e) {
-						YesNoDialog ynd =
-							new YesNoDialog(theFrame,
-								"Force quit? (Changes will be lost!)", true);
-						ynd.show();
-						if (ynd.getResult())
+						try {
+							YesNoDialog ynd =
+								new YesNoDialog(theFrame,
+									"Force quit? (Changes will be lost!)", true);
+							ynd.show();
+							if (ynd.getResult())
+								System.exit(0);
+						}
+						catch (Throwable t) { // fails when CodeWarrior rewrites JAR
 							System.exit(0);
+						}
 					}
 				});
 				theFrame.show();
@@ -84,5 +89,6 @@ public class Console
 		SplitterOutputStream sos =
 			new SplitterOutputStream(outFileStream, outConsoleStream);
 		outPrintStream = new PrintStream(sos);
+
 	}
 }

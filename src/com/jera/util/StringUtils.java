@@ -2,6 +2,9 @@ package com.jera.util;
 
 public class StringUtils
 {
+    public static final char BACKSLASH_CHAR = 0x005c;
+    public static final String BACKSLASH_STRING = "" + BACKSLASH_CHAR;
+
 	/** Encode non-printable ascii characters as \UXXX escapes */
 	public static String unicodeEscapeString(String s)
 	{
@@ -9,11 +12,11 @@ public class StringUtils
 		char c;
 		for (int i = 0; i < s.length(); i++) {
 			c = s.charAt(i);
-			if (c >= ' ' && c <= '~' && c != '\\') {
+			if (c >= ' ' && c <= '~' && c != BACKSLASH_CHAR) {
 				buf.append(c);
 			}
 			else {
-				buf.append("\\" +
+				buf.append(BACKSLASH_STRING +
 					(c < 0x1000 ? "0" : "") +
 					(c < 0x0100 ? "0" : "") +
 					(c < 0x0010 ? "0" : "") +
@@ -29,11 +32,11 @@ public class StringUtils
 		char c;
 		for (int i = 0; i < s.length(); i++) {
 			c = s.charAt(i);
-			if (c >= ' ' && c <= '~' && c != '\\') {
+			if (c >= ' ' && c <= '~' && c != BACKSLASH_CHAR) {
 				buf.append(c);
 			}
 			else {
-				buf.append("\\" +
+				buf.append(BACKSLASH_STRING +
 					(c < 0x1000 ? "0" : "") +
 					(c < 0x0100 ? "0" : "") +
 					(c < 0x0010 ? "0" : "") +
@@ -52,7 +55,7 @@ public class StringUtils
 		char c;
 		for (int i = 0; i < s.length(); i++) {
 			c = s.charAt(i);
-			if (c != '\\') {
+			if (c != BACKSLASH_CHAR) {
 				buf.append(c);
 			}
 			else {

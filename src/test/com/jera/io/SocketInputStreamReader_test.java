@@ -16,7 +16,7 @@ public class SocketInputStreamReader_test extends TestCase {
 	private SocketInputStreamReader sisr;
 	public void setUp()
 	{
-		is = new StringBufferInputStream( "Hello\rWorld!\r\nHow\nAre\n\rYou?");
+		is = new ByteArrayInputStream("Hello\rWorld!\r\nHow\nAre\n\rYou?".getBytes());
 		sisr = new SocketInputStreamReader(is);
 	}
 	

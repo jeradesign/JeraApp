@@ -4,20 +4,19 @@ import java.util.Enumeration;
 import com.sun.java.swing.*;
 
 import com.jera.app.*;
-import com.jera.awt.*;
 import com.jera.util.SingletonEnumeration;
 
-public class TextDocument implements Document
+public class TextDocument extends com.sun.java.swing.text.DefaultStyledDocument implements Document
 {
 	private TextDocWindow theWin;
-	private boolean dirty = true;
+	private boolean dirty = false;
 	private Application theApp;
 	
 	public TextDocument(Application app)
 	{
 		theApp = app;
 	}
-
+	
 	public Enumeration getDocWindows()
 	{
 		return new SingletonEnumeration(theWin);

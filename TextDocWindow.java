@@ -1,15 +1,22 @@
 import java.awt.*;
+import com.sun.java.swing.*;
 
 import com.jera.app.*;
 
 public class TextDocWindow extends DocJFrame
 {
 	TextDocument theDocument;
-	
-	public TextDocWindow(Document doc, String title)
+	JScrollPane theScrollPane;
+	JTextPane theEditorPane;
+	public TextDocWindow(TextDocument doc, String title)
 	{
 		super(doc, title);
-		theDocument = (TextDocument) doc;
+		theDocument = doc;
+		this.setSize(640, 480);
+		theEditorPane = new JTextPane(doc);
+		theScrollPane = new JScrollPane(theEditorPane);
+		theEditorPane.insertComponent(new JButton("Hello"));
+		this.getContentPane().add(theScrollPane);
 	}
 	
 	public boolean requestSave()

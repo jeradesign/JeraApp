@@ -10,8 +10,11 @@
 
 package com.jera.app;
 
+import java.awt.*;
 import java.io.*;
 import java.util.*;
+
+import com.jera.awt.Splash;
 
 /**
  * A generic application base class.
@@ -27,6 +30,8 @@ import java.util.*;
  * garbage collected under Java 1.1.
  * <LI>Manage preferences.
  * <LI>Manage resources, especially i18n-related resources.
+ * <LI>Show splash screen while starting up.
+ * <LI>Show "About..." box when requested.
  * </UL>
  * 
  * @author John Brewer
@@ -35,8 +40,9 @@ import java.util.*;
  * @see com.jera.app.Application
  * @see com.jera.app.Document
  */
-public class Application
+public abstract class Application
 {
+	private static long bootTime = System.currentTimeMillis();
 	/**
 	 * the application preferences
 	 */
@@ -51,6 +57,36 @@ public class Application
 	 * Vector containing references to all singleton objects
 	 */
 	private static Vector singletonRegistry = new Vector();
+
+	/**
+	 *	Instance of splash screen for later hiding.
+	 */
+	private Window splashScreen;
+	
+	/**
+	 * Constructor.
+	 */
+	public Application()
+	{
+		showSplash("Starting Up...");
+		theApplication = this;
+	}
+
+	public void showSplash(String message)
+	{
+		splashScreen = createSplash(message, null);
+		splashScreen.show();
+	}
+
+	public void showAbout(Frame parent)
+	{
+		createSplash("click mouse to continue", parent).show();
+	}
+	
+	public Window createSplash(String message, Frame parent)
+	{
+		return new Splash(getShortName(), message, parent);
+	}
 
 	/**
 	 * Get a reference to the (single) application object.
@@ -114,19 +150,13 @@ public class Application
 		System.exit(0);
 	}
 	
-	public String getApplicationName()
-	{
-		return "Generic Application";
-	}
-	
-	public String getShortApplicationName()
-	{
-		return "GenericApplication";
-	}
-	
+	public abstract String getName();
+		
+	public abstract String getShortName();
+		
 	public String getPrefsFileName()
 	{
-		return getShortApplicationName() + ".prefs";
+		return getShortName() + ".prefs";
 	}
 
 	/**
@@ -162,7 +192,7 @@ public class Application
 	protected Properties doInitPreferences()
 	{
 		Properties prefs = new Properties();
-		prefs.put("app.name", getApplicationName());
+		prefs.put("app.name", getName());
 		return prefs;
 	}
 	
@@ -178,7 +208,7 @@ public class Application
 			FileOutputStream fos = new FileOutputStream(getPrefsFileName());
 			if (props == null) doReportError("props == null");
 			if (fos == null) doReportError("fos == null");
-			props.save(fos, getApplicationName() + " Preferences");
+			props.save(fos, getName() + " Preferences");
 			fos.close();
 		}
 		catch (Exception e) {
@@ -205,5 +235,19 @@ public class Application
 	protected void doReportError(String s)
 	{
 		System.out.println(s);
+	}
+	
+	protected boolean startingUp = true;
+	
+	public void hideSplash()
+	{
+		if (startingUp && splashScreen != null) {
+			splashScreen.dispose();
+			splashScreen = null;
+			System.out.println(System.getProperty("java.vendor") + " " +
+				System.getProperty("java.version") + " Startup Time: " +
+				(System.currentTimeMillis() - bootTime));
+			startingUp = false;
+		}
 	}
 }

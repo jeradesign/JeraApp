@@ -15,7 +15,7 @@ public class Splash extends Window
 		int width = fm.stringWidth(splashString);
 		width = (getSize().width - width)/2;
 		g.drawString(splashString, width, 100);
-		g.drawString(messageString, 10, 190);
+		g.drawString(messageString, 10, 246);
 	}
 	
 	public Splash(String appName, String message, Frame parent)

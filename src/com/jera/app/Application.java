@@ -161,7 +161,7 @@ public abstract class Application
 
 	public String getPrefsFileName()
 	{
-		return getName() + ".prefs";
+		return System.getProperty("user.home") + File.separator + getName() + ".prefs";
 	}
 
 	/**
@@ -213,7 +213,7 @@ public abstract class Application
 			FileOutputStream fos = new FileOutputStream(getPrefsFileName());
 			if (props == null) doReportError("props == null");
 			if (fos == null) doReportError("fos == null");
-			props.save(fos, getName() + " Preferences");
+			props.store(fos, getName() + " Preferences");
 			fos.close();
 		}
 		catch (Exception e) {

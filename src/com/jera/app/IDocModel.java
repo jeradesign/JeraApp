@@ -23,16 +23,16 @@ import java.util.Enumeration;
  */
 public interface IDocModel
 {
-	public Enumeration listDocWindows();
-	public IDocWindow createDocWindow();
-	public void addDocWindow(IDocWindow w);
-	public void removeDocWindow(IDocWindow w) throws IOException, CancelledException;
-//	public void loadDocument();
-	public void save() throws IOException, CancelledException;
-	public void saveAs(File f) throws IOException;
-	public void saveCopyAs(File f) throws IOException;
-	public void export(File f, String mimeType) throws IOException;
-	public boolean isModified();
-	public File getFile();
-	public String getWindowTitle();
+	Enumeration listDocWindows();
+	IDocWindow createDocWindow();
+	void addDocWindow(IDocWindow w);
+	void removeDocWindow(IDocWindow w) throws IOException, CancelledException;
+//	void loadDocument();
+	void save() throws IOException, CancelledException;
+	void saveAs(File f) throws IOException;
+	void saveCopyAs(File f) throws IOException;
+	void export(File f, String mimeType) throws IOException;
+	boolean isModified();
+	File getFile();
+	String getWindowTitle();
 }

@@ -10,5 +10,5 @@ import java.awt.Point;
  */
 public interface IDragAbstraction
 {
-	public IDraggedObject locateDraggedObject(Point dragStart);
+	IDraggedObject locateDraggedObject(Point dragStart);
 }

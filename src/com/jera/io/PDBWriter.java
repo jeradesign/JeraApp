@@ -64,7 +64,7 @@ public class PDBWriter
 	{
 		byte[] name = new byte[32];
 		if (nameString != null) {
-			nameString.getBytes(0, nameString.length(), name, 0);
+			name = nameString.getBytes();
 		}
 		outStream.write(name, 0, 32);
 

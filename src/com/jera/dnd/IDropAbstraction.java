@@ -9,7 +9,7 @@ import java.awt.Point;
  */
 public interface IDropAbstraction
 {
-	public void dropAtPosition(Point dropPosition, IDraggedObject thingToDrop);
-	public void hilightDropPosition(Point dropPosition, IDraggedObject thingDragged);
-	public void unhiliteDropPosition();
+	void dropAtPosition(Point dropPosition, IDraggedObject thingToDrop);
+	void hilightDropPosition(Point dropPosition, IDraggedObject thingDragged);
+	void unhiliteDropPosition();
 }

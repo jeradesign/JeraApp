@@ -35,19 +35,19 @@ import java.io.*;
 
 public interface IDocWindow
 {
-	public void requestClose() throws IOException, CancelledException;
+	void requestClose() throws IOException, CancelledException;
 
-	public boolean askSaveChanges(File f) throws CancelledException;
+	boolean askSaveChanges(File f) throws CancelledException;
 
-	public File askSaveFileName() throws CancelledException;
+	File askSaveFileName() throws CancelledException;
 
-	public IDocModel getDocModel();
+	IDocModel getDocModel();
 	
 	/**
 	 *	Create the initial menubar, along with any listeners needed
 	 *	to keep it current.
 	 */
-	public void createMenuBar();
+	void createMenuBar();
 
 	/**
 	 *	Rebuild the menubar.  The text of the menus should
@@ -55,7 +55,7 @@ public interface IDocWindow
 	 *	wish to register appropriate listeners to call rebuildMenus
 	 *	as the state of the current IDocView changes.
 	 */
-	public void rebuildMenuBar();
+	void rebuildMenuBar();
 
-	public IDocView getActiveDocView();
+	IDocView getActiveDocView();
 }

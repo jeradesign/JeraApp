@@ -1,7 +1,7 @@
 /* $Id$ */
  
 /*
- * Copyright (c) 1998 John Brewer dba Jera Design
+ * Copyright (c) 1998,1999 John Brewer dba Jera Design
  *
  * You may use and redistribute this software under the terms
  * of the Perl Artistic License. See the file "readme.txt" that

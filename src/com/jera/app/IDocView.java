@@ -10,6 +10,8 @@
 
 package com.jera.app;
 
+import java.awt.print.PrinterException;
+
 /**
  * Abstract document view.
  * This is an interface because it needs to work with
@@ -31,5 +33,5 @@ package com.jera.app;
 public interface IDocView
 {
 	IDocModel getDocModel();
-	void onPrint() throws PrintingException;
+	void onPrint() throws PrinterException;
 }

@@ -49,7 +49,7 @@ public class Console
 		private final void lazyCreateFrame()
 		{
 			if (theFrame == null) {
-				theFrame = new Frame("Console");
+				theFrame = new Frame(windowName + " Console");
 				theFrame.setSize(512,400);
 				theTextArea = new TextArea();
 				theFrame.add(theTextArea, "Center");
@@ -73,8 +73,12 @@ public class Console
 		return outPrintStream;
 	}
 	
+	public String windowName;
+	
 	public Console(String dumpFilePrefix) throws IOException
 	{
+		windowName = dumpFilePrefix;
+		
 		outFileStream = new FileOutputStream(dumpFilePrefix + "Console.txt");
 		outConsoleStream = new ConsoleOutputStream();
 		SplitterOutputStream sos =

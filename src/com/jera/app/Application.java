@@ -11,6 +11,7 @@
 package com.jera.app;
 
 import java.awt.*;
+import java.awt.datatransfer.*;
 import java.io.*;
 import java.util.*;
 
@@ -252,4 +253,8 @@ if (false) {
 			startingUp = false;
 		}
 	}
+	
+	protected Clipboard appClipboard = new Clipboard("Application Clipboard");
+	
+	public Clipboard getAppClipboard() { return appClipboard; }
 }

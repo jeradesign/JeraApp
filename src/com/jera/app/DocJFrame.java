@@ -58,6 +58,11 @@ if (false) {
 		return theDoc;
 	}
 	
+	public void setDocument(IDocModel newDocModel)
+	{
+		theDoc = newDocModel;
+	}
+	
 	public void createMenuBar()
 	{
 		JMenuBar mbar = new JMenuBar();

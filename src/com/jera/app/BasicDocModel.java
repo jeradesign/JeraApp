@@ -30,12 +30,6 @@ public abstract class BasicDocModel implements IDocModel
 {
 	private Vector windowList = new Vector();
 	private boolean modifiedFlag = false;
-	private DocApplication theApp;
-	
-	public BasicDocModel(DocApplication app)
-	{
-		theApp = app;
-	}
 	
 	public Enumeration listDocWindows()
 	{
@@ -45,13 +39,13 @@ public abstract class BasicDocModel implements IDocModel
 	public void addDocWindow(IDocWindow window)
 	{
 		windowList.addElement(window);
-		theApp.addDocWindow(window);
+		getApplication().addDocWindow(window);
 	}
 	
 	public void removeDocWindow(IDocWindow window)
 	{
 		windowList.removeElement(window);
-		theApp.removeDocWindow(window);
+		getApplication().removeDocWindow(window);
 	}
 	
 	public IDocWindow createDocWindow()
@@ -111,5 +105,15 @@ public abstract class BasicDocModel implements IDocModel
 	public boolean isModified()
 	{
 		return modifiedFlag;
+	}
+
+	protected void clearModified()
+	{
+		modifiedFlag = false;
+	}
+	
+	public static DocApplication getApplication()
+	{
+		return (DocApplication)(Application.getApplication());
 	}
 }

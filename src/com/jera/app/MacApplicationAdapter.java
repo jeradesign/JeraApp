@@ -1,3 +1,9 @@
+/* $Id:  */
+
+/*
+ * Copyright (C) 2003 John Brewer dba Jera Design
+ */
+
 package com.jera.app;
 
 import java.io.IOException;
@@ -5,11 +11,7 @@ import java.io.IOException;
 import com.apple.eawt.ApplicationListener;
 import com.apple.eawt.ApplicationEvent;
 
-/* $Id:  */
-
-/*
- * Copyright (C) 2003 John Brewer dba Jera Design
- */
+// TODO: figure out how to compile this on non-Mac platforms.
 
 public class MacApplicationAdapter implements ApplicationListener {
 	com.jera.app.Application jeraApp;
@@ -35,6 +37,7 @@ public class MacApplicationAdapter implements ApplicationListener {
 
 	public void handleOpenApplication(ApplicationEvent event) {
 		// treat as non-event, since app creates new window on startup already.
+		// TODO: refactor class Application to recognize openApplication events.
 	}
 
 	public void handleOpenFile(ApplicationEvent event) {

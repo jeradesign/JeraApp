@@ -25,7 +25,7 @@ public class Console
 			}			 
 		}
 		catch (IOException e) {
-			e.printStackTrace();
+			throw new RuntimeException(e.toString());
 		}
 	}
 	

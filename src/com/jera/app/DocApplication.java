@@ -12,6 +12,7 @@ package com.jera.app;
 
 import java.io.*;
 import java.util.*;
+import java.awt.*;
 
 import com.jera.util.VectorEnumeration;
 
@@ -161,5 +162,16 @@ public abstract class DocApplication extends Application
 			setPreference("recent." + Integer.toString(i+1), getPreference("recent." + Integer.toString(i)));
 		}
 		setPreference("recent.0", fileName);
+	}
+
+	public Frame getFrontFrame() {
+		Enumeration enumeration = listDocWindows();
+		while (enumeration.hasMoreElements()) {
+			Object o = enumeration.nextElement();
+			if (o instanceof Frame) {
+				return (Frame) o;
+			}
+		}
+		return null;
 	}
 }

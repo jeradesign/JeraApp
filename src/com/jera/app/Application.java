@@ -36,10 +36,10 @@ import com.jera.awt.Splash;
  * </UL>
  * 
  * @author John Brewer
- * @version $Release$, $Date$
+ * @version $Release: $, $Date$
  *
  * @see com.jera.app.Application
- * @see com.jera.app.Document
+ * @see com.jera.app.IDocModel
  */
 public abstract class Application
 {
@@ -130,11 +130,22 @@ public abstract class Application
 	public void beginApplication()
 	{
 		errorHandler = doCreateErrorHandler();
+		handleMacIntegration();
 		appPrefs = doLoadPreferences();
 		if (appPrefs == null)
 			doReportError("appPrefs == null in beginApplication!");
 	}
-	
+
+	private void handleMacIntegration() {
+		try {
+			Class appleApplication = Class.forName("com.apple.eawt.Application");
+		}
+		catch (ClassNotFoundException e) {
+			return; // guess we're not on a Mac
+		}
+		new MacApplicationAdapter(this);
+	}
+
 	/**
 	 * This function is called to actually halt the application, as opposed to
 	 * onQuit, which merely begins an orderly shutdown. If onQuit is not aborted,
@@ -161,7 +172,8 @@ public abstract class Application
 
 	public String getPrefsFileName()
 	{
-		return System.getProperty("user.home") + File.separator + getName() + ".prefs";
+		// Todo: use Mac and Windows Prefs directories properly.
+		return System.getProperty("user.home") + File.separator + "." + getName() + ".prefs";
 	}
 
 	/**
@@ -310,4 +322,6 @@ if (false) {
 	public boolean isSplashShowing() {
 		return splashScreen != null;
 	}
+
+	public abstract Frame getFrontFrame();
 }

@@ -10,6 +10,7 @@
  
 package com.jera.app;
 
+import java.io.OutputStream;
 import java.util.Enumeration;
 
 public interface IDocModel
@@ -23,5 +24,7 @@ public interface IDocModel
 	public void onPrint();
 //	public void loadDocument();
 	public void saveDocument();
+	public void saveDocument(OutputStream os);
+	public void exportDocument(OutputStream os, String mimeType);
 	public boolean isModified();
 }

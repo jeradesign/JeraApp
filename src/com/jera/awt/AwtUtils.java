@@ -17,7 +17,7 @@ import com.jera.app.Application;
 /**
  *	Catch-all class for static AWT Utility methods.
  */
-public class AWTUtils
+public class AwtUtils
 {
 	/** Invisible dummy Frame for rooting dialogs */
 	private static Frame s_dummyFrame;

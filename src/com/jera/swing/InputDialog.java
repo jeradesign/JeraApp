@@ -16,7 +16,7 @@ import javax.swing.*;
 import javax.swing.border.*;
 
 import com.jera.app.Application;
-import com.jera.awt.AWTUtils;
+import com.jera.awt.AwtUtils;
 
 public class InputDialog extends JDialog
 {
@@ -58,7 +58,7 @@ public class InputDialog extends JDialog
 	public InputDialog(Frame parent, String title, boolean modal,
 		String message, String defaultText, String okButtonText, String cancelButtonText)
 	{
-		super(parent == null ? AWTUtils.getDummyFrame() : parent,
+		super(parent == null ? AwtUtils.getDummyFrame() : parent,
 			title, modal);
 		
 		m_message = new JTextPane();
@@ -87,7 +87,7 @@ public class InputDialog extends JDialog
 		
 		m_input.requestFocus();
 		
-		AWTUtils.centerComponentOnParent(this, parent);
+		AwtUtils.centerComponentOnParent(this, parent);
 	}
 	
 	public String getInput()

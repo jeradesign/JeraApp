@@ -103,6 +103,6 @@ public class MessageDialog extends Frame
 			}
 		});
 		this.pack();
-		AWTUtils.centerComponentOnParent(this, null);
+		AwtUtils.centerComponentOnParent(this, null);
 	}
 }

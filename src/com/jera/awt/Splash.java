@@ -19,11 +19,11 @@ public class Splash extends Window
 	
 	public Splash(String appName, String appVersion, String message, Frame parent)
 	{
-		super((parent != null) ? parent : AWTUtils.getDummyFrame());
+		super((parent != null) ? parent : AwtUtils.getDummyFrame());
 		splashString = appName + " version " + appVersion;
 		messageString = message;
 		setSize(512,256);
-		AWTUtils.centerComponentOnParent(this, parent);
+		AwtUtils.centerComponentOnParent(this, parent);
 		addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				dispose();

@@ -13,16 +13,16 @@ package com.jera.app;
 import java.awt.Window;
 import java.util.Enumeration;
 
-import com.sun.java.swing.*;
+import javax.swing.*;
 
 import com.jera.util.SingletonEnumeration;
 
 public abstract class SDIApplication extends DocApplication
 {
-	private Document theDoc;
-	private DocWindow theWin;
+	private IDocModel theDoc;
+	private IDocWindow theWin;
 
-	public Document newDocument()
+	public IDocModel newDocument()
 	{
 		if (theDoc == null || theWin == null) {
 			theDoc = doCreateDocument();
@@ -34,7 +34,7 @@ public abstract class SDIApplication extends DocApplication
 		}			
 	}
 	
-	public Document openDocument()
+	public IDocModel openDocument()
 	{
 		return doOpenDocument();
 	}
@@ -49,13 +49,13 @@ public abstract class SDIApplication extends DocApplication
 		return new SingletonEnumeration(theWin);
 	}
 	
-	protected Document doCreateDocument()
+	protected IDocModel doCreateDocument()
 	{
-		return new BasicDocument(this);	// override with something more interesting!
+		return new BasicDocModel(this);	// override with something more interesting!
 	}
-	protected Document doOpenDocument()
+	protected IDocModel doOpenDocument()
 	{
-		return new BasicDocument(this); // override with something more interesting!
+		return new BasicDocModel(this); // override with something more interesting!
 	}
 	
 	protected void doReportError(String s)

@@ -39,9 +39,9 @@ public abstract class DocApplication extends Application
 	 */
 	protected Vector windowList = new Vector();
 	
-	abstract public Document newDocument();
+	abstract public IDocModel newDocument();
 	
-	abstract public Document openDocument();
+	abstract public IDocModel openDocument();
 
 	/* Documents know how to save and close themselves */
 	
@@ -50,7 +50,7 @@ public abstract class DocApplication extends Application
 		Enumeration e = listDocWindows();
 		while (e.hasMoreElements())
 		{
-			DocWindow w = (DocWindow) e.nextElement();
+			IDocWindow w = (IDocWindow) e.nextElement();
 			if (!w.requestClose())
 				break;
 		}
@@ -63,7 +63,7 @@ public abstract class DocApplication extends Application
 	 *
 	 * @param w the DocWindow to add
 	 */
-	public void addDocWindow(DocWindow w)
+	public void addDocWindow(IDocWindow w)
 	{
 		windowList.addElement(w);
 	}
@@ -75,7 +75,7 @@ public abstract class DocApplication extends Application
 	 *
 	 * @param w the DocWindow to remove
 	 */
-	public void removeDocWindow(DocWindow w)
+	public void removeDocWindow(IDocWindow w)
 	{
 		windowList.removeElement(w);
 		if (windowList.size() == 0)

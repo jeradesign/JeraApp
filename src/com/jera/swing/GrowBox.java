@@ -11,10 +11,14 @@ import javax.swing.*;
 
 public class GrowBox extends JComponent
 {
+	public static final Dimension GROWBOX_SIZE = new Dimension(16, 16);
+
 	public GrowBox()
 	{
 		super();
-		setMinimumSize(new Dimension(1, 1));
+		setMinimumSize(GROWBOX_SIZE);
+		setMaximumSize(GROWBOX_SIZE);
+		setPreferredSize(GROWBOX_SIZE);
 	}
 
 	public void paintComponent(Graphics g)

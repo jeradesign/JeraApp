@@ -1,6 +1,7 @@
 package com.jera.swing;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import javax.swing.*;
 
 import com.jera.app.TaskMonitor;
@@ -27,6 +28,15 @@ public class JStatusLine extends JPanel implements TaskMonitor {
 		message = new JLabel();
 		add(message);
 		add(Box.createHorizontalGlue());
+		JButton gcButton = new JButton(new AbstractAction("GC") {
+			public void actionPerformed(ActionEvent e) {
+				System.gc();
+			}
+		});
+		gcButton.setMaximumSize(new Dimension(100, 16));
+		gcButton.setBorder(BorderFactory.createEmptyBorder());
+//		add(gcButton);
+		add(new GrowBox());
 	}
 
 	public void setMessage(String theMessage) {

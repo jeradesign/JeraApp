@@ -177,7 +177,7 @@ public abstract class Application
 			return prefs;
 		}
 		catch (FileNotFoundException fnfe) {
-			doReportError("Initializing preferences.");
+//			doReportError("Initializing preferences.");
 			return doInitPreferences();
 			}
 		catch (Exception e) {

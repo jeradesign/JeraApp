@@ -30,9 +30,9 @@ package com.jera.app;
  * @see com.jera.app.Document
  */
 
-public interface DocWindow
+public interface IDocWindow
 {
 	public boolean requestClose();
 
-	public Document getDocument();
+	public IDocModel getDocument();
 }

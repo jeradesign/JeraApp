@@ -52,7 +52,7 @@ if (false) {
 					requestClose();
 				}
 				catch (Exception ex) {
-					ex.printStackTrace();
+					Application.handleError(ex);
 				}
 			}
 		});

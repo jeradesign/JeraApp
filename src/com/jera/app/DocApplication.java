@@ -10,9 +10,8 @@
  
 package com.jera.app;
 
-import java.io.IOException;
-import java.util.Enumeration;
-import java.util.Vector;
+import java.io.*;
+import java.util.*;
 
 import com.jera.util.VectorEnumeration;
 
@@ -113,5 +112,43 @@ public abstract class DocApplication extends Application
 	{
 		super.beginApplication();
 		newDocument();
+	}
+	
+	public Properties doInitPreferences()
+	{
+		Properties prefs = super.doInitPreferences();
+		prefs.put("recent.files", "20");
+		
+		return prefs;
+	}
+	
+	public void addRecentFile(File f)
+	{
+		int recentCount = Integer.parseInt(getPreference("recent.files", "20"));
+		int i;
+		String fileName;
+		
+		try {
+			fileName = f.getCanonicalPath();
+		}
+		catch (IOException e) { // because getCanonicalPath may do I/O
+			return;		// remembering filenames not critical, so fail silently.
+		}
+
+		for (i = 0; i < recentCount; i++) {
+			String s = getPreference("recent." + Integer.toString(i));
+			if (s == null) {	// unused slot
+				setPreference("recent." + Integer.toString(i), fileName);
+				return;
+			}
+			else if (s.equals(fileName)) {
+				return;	// already taken care of
+			}
+		}
+		
+		for (i = recentCount - 2; i >= 0; i--) {
+			setPreference("recent." + Integer.toString(i+1), getPreference("recent." + Integer.toString(i)));
+		}
+		setPreference("recent.0", fileName);
 	}
 }

@@ -55,7 +55,7 @@ public class YesNoDialog extends Dialog
 	{
 		super(parent, title, modal);
 		message = s;
-		this.add(new TextArea(s, 4, 80, TextArea.SCROLLBARS_VERTICAL_ONLY), "Center");
+		this.add(new TextArea(s, 4, 40, TextArea.SCROLLBARS_VERTICAL_ONLY), "Center");
 
 		Panel p = new Panel();
 
@@ -86,6 +86,7 @@ public class YesNoDialog extends Dialog
 			}
 		});
 		this.pack();
+		this.centerWindow();
 	}
 	
 	private boolean result = false;
@@ -93,5 +94,15 @@ public class YesNoDialog extends Dialog
 	public boolean getResult()
 	{
 		return result;
+	}
+
+	public void centerWindow()
+	{
+		Rectangle dialogSize = this.getBounds();
+		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		int x = (screenSize.width - dialogSize.width) / 2;
+		int y = (screenSize.height - dialogSize.height) / 2;
+		
+		setBounds(x, y, dialogSize.width, dialogSize.height);
 	}
 }

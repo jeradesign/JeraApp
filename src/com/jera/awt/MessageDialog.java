@@ -77,7 +77,7 @@ public class MessageDialog extends Frame
 		GridBagConstraints gbc = new GridBagConstraints();
 		gbc.gridwidth = GridBagConstraints.REMAINDER;
 		this.setLayout(new GridBagLayout());
-		this.add(new TextArea(s, 4, 80, TextArea.SCROLLBARS_VERTICAL_ONLY), gbc);
+		this.add(new TextArea(s, 4, 40, TextArea.SCROLLBARS_VERTICAL_ONLY), gbc);
 		Button b = new Button("OK");
 		b.addActionListener(new ActionListener() {
 						public void actionPerformed(ActionEvent e) {
@@ -103,5 +103,16 @@ public class MessageDialog extends Frame
 			}
 		});
 		this.pack();
+		this.centerWindow();
+	}
+
+	public void centerWindow()
+	{
+		Rectangle dialogSize = this.getBounds();
+		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		int x = (screenSize.width - dialogSize.width) / 2;
+		int y = (screenSize.height - dialogSize.height) / 2;
+		
+		setBounds(x, y, dialogSize.width, dialogSize.height);
 	}
 }

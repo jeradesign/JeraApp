@@ -132,6 +132,7 @@ public abstract class Application
 	 */
 	public void beginApplication()
 	{
+		errorHandler = doCreateErrorHandler();
 		appPrefs = doLoadPreferences();
 		if (appPrefs == null)
 			doReportError("appPrefs == null in beginApplication!");
@@ -257,4 +258,22 @@ if (false) {
 	protected Clipboard appClipboard = new Clipboard("Application Clipboard");
 	
 	public Clipboard getAppClipboard() { return appClipboard; }
+
+	private IErrorHandler errorHandler;
+	
+	protected IErrorHandler doCreateErrorHandler()
+	{
+		return new DefaultErrorHandler();
+	}
+	
+	public static void handleError(Throwable t)
+	{
+		if (Application.getApplication() != null &&
+			Application.getApplication().errorHandler != null) {
+			Application.getApplication().errorHandler.handleError(t);
+		}
+		else {
+			t.printStackTrace();
+		}
+	}
 }

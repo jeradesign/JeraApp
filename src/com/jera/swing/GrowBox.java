@@ -14,14 +14,10 @@ public class GrowBox extends JComponent
 	public GrowBox()
 	{
 		super();
-		setMinimumSize(new Dimension(16, 16));
-		setForeground(Color.red);
-		setBackground(Color.red);
+		setMinimumSize(new Dimension(1, 1));
 	}
-	
+
 	public void paintComponent(Graphics g)
 	{
-		g.setColor(Color.blue);
-		g.fillRect(0,0, 100,100);
 	}
 }

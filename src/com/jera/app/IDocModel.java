@@ -10,21 +10,29 @@
  
 package com.jera.app;
 
-import java.io.OutputStream;
+import java.io.*;
 import java.util.Enumeration;
-
+/**
+ *	A Document Model.
+ *	Responsibilities:
+ *	<UL>
+ *	<LI>Track all windows on this model.</LI>
+ *	<LI>Handle saving and exporting (loading is handled by constructor).</LI>
+ *	<LI>Track the local file (if any) that the DocModel was loaded from.</LI>
+ *	<LI>No GUI responsibilities whatsoever!  Will call back to IDocWindow for "Save changes..."</LI>
+ */
 public interface IDocModel
 {
 	public Enumeration listDocWindows();
 	public IDocWindow createDocWindow();
 	public void addDocWindow(IDocWindow w);
-	public void removeDocWindow(IDocWindow w);
-	public boolean closeDocWindow(IDocWindow w);
-	public void onDocWindowClosed(IDocWindow w);
+	public void removeDocWindow(IDocWindow w) throws IOException, CancelledException;
 	public void onPrint();
 //	public void loadDocument();
-	public void saveDocument();
-	public void saveDocument(OutputStream os);
+	public void save() throws IOException, CancelledException;
+	public void saveAs(File f) throws IOException;
+	public void saveCopyAs(File f) throws IOException;
 	public void exportDocument(OutputStream os, String mimeType);
 	public boolean isModified();
+	public File getFile();
 }

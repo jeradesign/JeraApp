@@ -10,6 +10,7 @@
  
 package com.jera.app;
 
+import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Vector;
 
@@ -45,14 +46,13 @@ public abstract class DocApplication extends Application
 
 	/* Documents know how to save and close themselves */
 	
-	public void closeAllWindows()
+	public void closeAllWindows() throws IOException, CancelledException
 	{
 		Enumeration e = listDocWindows();
 		while (e.hasMoreElements())
 		{
 			IDocWindow w = (IDocWindow) e.nextElement();
-			if (!w.requestClose())
-				break;
+			w.requestClose();
 		}
 	}
 	
@@ -103,7 +103,7 @@ public abstract class DocApplication extends Application
 		endApplication();
 	}
 	
-	public boolean onQuit()
+	public boolean onQuit() throws IOException, CancelledException
 	{
 		closeAllWindows();
 		return super.onQuit();

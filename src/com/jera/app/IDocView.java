@@ -30,5 +30,5 @@ package com.jera.app;
 
 public interface IDocView
 {
-	public IDocModel getDocument();
+	public IDocModel getDocModel();
 }

@@ -10,6 +10,8 @@
 
 package com.jera.app;
 
+import java.io.*;
+
 /**
  * Abstract document window.
  * This is an interface because it needs to work with Frame, 
@@ -32,7 +34,11 @@ package com.jera.app;
 
 public interface IDocWindow
 {
-	public boolean requestClose();
+	public void requestClose() throws IOException, CancelledException;
 
-	public IDocModel getDocument();
+	public boolean askSaveChanges(File f) throws CancelledException;
+
+	public File askSaveFileName() throws CancelledException;
+
+	public IDocModel getDocModel();
 }

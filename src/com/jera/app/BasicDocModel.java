@@ -39,13 +39,17 @@ public abstract class BasicDocModel implements IDocModel
 	public void addDocWindow(IDocWindow window)
 	{
 		windowList.addElement(window);
-		getApplication().addDocWindow(window);
 	}
 	
-	public void removeDocWindow(IDocWindow window)
+	public void removeDocWindow(IDocWindow window) throws IOException, CancelledException
 	{
+		// assert(windowList.contains(window));
+		if (windowList.size() == 1) {
+			if (isModified() && window.askSaveChanges(getFile())) {
+				save();
+			}
+		}
 		windowList.removeElement(window);
-		getApplication().removeDocWindow(window);
 	}
 	
 	public IDocWindow createDocWindow()
@@ -65,34 +69,7 @@ public abstract class BasicDocModel implements IDocModel
 		return win;
 	}
 	
-	public boolean closeDocWindow(IDocWindow w)
-	{
-		if (/* w == theWin && */ isModified()) {
-            String string1 = "Save";
-            String string2 = "Discard";
-            String string3 = "Cancel";
-            Object[] options = {string1, string2, string3};
-            switch (JOptionPane.showOptionDialog((Frame) w,
-                            "Save changes before closing?",
-                            "Save Changes?",
-                            JOptionPane.YES_NO_CANCEL_OPTION,
-                            JOptionPane.QUESTION_MESSAGE,
-                            null,
-                            options,
-                            string3)) {
-			case JOptionPane.YES_OPTION:
-				saveDocument();
-				return true;
-			case JOptionPane.NO_OPTION:
-				return true;
-			default:
-				return false;
-			}
-		}
-		return true;
-	}
-	
-	public void onDocWindowClosed(IDocWindow w)
+	public void onDocWindowClosed(IDocWindow w) throws IOException, CancelledException
 	{
 		removeDocWindow(w);
 	}
@@ -115,5 +92,34 @@ public abstract class BasicDocModel implements IDocModel
 	public static DocApplication getApplication()
 	{
 		return (DocApplication)(Application.getApplication());
+	}
+	
+	public File getFile()
+	{
+		return theFile;
+	}
+	
+	protected void setFile(File newFile)
+	{
+		theFile = newFile;
+	}
+	
+	
+	private File theFile;
+	
+	public void save() throws IOException, CancelledException
+	{
+		if (getFile() == null) {
+			IDocWindow idw = (IDocWindow)(windowList.firstElement());
+			setFile(idw.askSaveFileName());
+		}
+		saveCopyAs(getFile());
+		clearModified();
+	}
+	
+	public void saveAs(File f) throws IOException
+	{
+		saveCopyAs(f);
+		setFile(f);
 	}
 }

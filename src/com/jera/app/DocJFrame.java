@@ -12,12 +12,18 @@ package com.jera.app;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.*;
 
 import javax.swing.*;	// package name du jour
 
 public class DocJFrame extends JFrame implements IDocWindow
 {
 	private IDocModel theDoc;
+
+	protected static JFileChooser fc = new JFileChooser();
+
+	// Accessor hack for javac inner class protected member visibility bug.
+	public static JFileChooser getFileChooser() { return fc; }
 
 	public DocJFrame(IDocModel aDoc)
 	{
@@ -42,9 +48,16 @@ public class DocJFrame extends JFrame implements IDocWindow
 if (false) {
 				System.out.println("before requestClose()");
 }
-				requestClose();
+				try {
+					requestClose();
+				}
+				catch (Exception ex) {
+					ex.printStackTrace();
+				}
 			}
 		});
+		
+		((DocApplication)(Application.getApplication())).addDocWindow(this);
 	}
 
 	public void doLayout() {
@@ -53,14 +66,20 @@ if (false) {
 		super.doLayout();
 	}
 
-	public IDocModel getDocument()
+	public IDocModel getDocModel()
 	{
 		return theDoc;
 	}
 	
-	public void setDocument(IDocModel newDocModel)
+	public void setDocModel(IDocModel newDocModel) throws IOException, CancelledException
 	{
+		if (theDoc != null) {
+			theDoc.removeDocWindow(this);
+		}
 		theDoc = newDocModel;
+		if (theDoc != null) {
+			theDoc.addDocWindow(this);
+		}
 	}
 	
 	public void createMenuBar()
@@ -94,24 +113,45 @@ if (false) {
 		setJMenuBar(mbar);
 	}
 	
-	public boolean requestClose()
+	public void requestClose() throws IOException, CancelledException
 	{
-if (false) {
-		System.out.println("inside of requestClose()");
-}
-		if (theDoc.closeDocWindow(this)) {
-if (false) {
-			System.out.println("Closing Frame...");
-}
-			this.dispose();
-			theDoc.onDocWindowClosed(this);
+		theDoc.removeDocWindow(this); // may throw CancelledException
+
+		((DocApplication)(Application.getApplication())).removeDocWindow(this);
+		this.dispose();
+		theDoc = null;	// TODO: more work to avoid object retention.
+	}
+	
+	public boolean askSaveChanges(File f) throws CancelledException
+	{
+        String string1 = "Save";
+        String string2 = "Discard";
+        String string3 = "Cancel";
+        Object[] options = {string1, string2, string3};
+        switch (JOptionPane.showOptionDialog((Frame) this,
+                        "Save changes before closing?",
+                        "Save Changes?",
+                        JOptionPane.YES_NO_CANCEL_OPTION,
+                        JOptionPane.QUESTION_MESSAGE,
+                        null,
+                        options,
+                        string3)) {
+		case JOptionPane.YES_OPTION:
 			return true;
+		case JOptionPane.NO_OPTION:
+			return false;
+		default:
+			throw new CancelledException();
+		}
+	}
+	
+	public File askSaveFileName() throws CancelledException
+	{
+		if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+			return fc.getSelectedFile();
 		}
 		else {
-if (false) {
-			System.out.println("Not closing Frame...");
-}
-			return false;
+			throw new CancelledException();
 		}
 	}
 	

@@ -120,7 +120,7 @@ public abstract class Application
 	 *
 	 * @return true if the application grants permission to quit.
 	 */
-	public boolean onQuit()
+	public boolean onQuit() throws IOException, CancelledException
 	{
 		return true;
 	}

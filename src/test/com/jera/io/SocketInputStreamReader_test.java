@@ -24,11 +24,11 @@ public class SocketInputStreamReader_test extends TestCase {
 	{
 		char[] charArray = new char[6];
 		
-		assert("Didn't read first char correctly",
+		assertTrue("Didn't read first char correctly",
 			sisr.read() == 'H');
 		sisr.read(charArray);
 		String s = new String(charArray);
-		assert("Didn't read char array correctly",
+		assertTrue("Didn't read char array correctly",
 			s.equals("ello\rW"));
 		
 		charArray = new char[21];

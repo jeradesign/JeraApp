@@ -26,7 +26,7 @@ import com.jera.util.*;
  * @author John Brewer
  * @version $Revision$, $Date$
  */
-public class BasicDocModel implements IDocModel
+public abstract class BasicDocModel implements IDocModel
 {
 	private Vector windowList = new Vector();
 	private boolean modifiedFlag = false;
@@ -96,14 +96,6 @@ public class BasicDocModel implements IDocModel
 			}
 		}
 		return true;
-	}
-	
-	public void onPrint()
-	{
-	}
-	
-	public void saveDocument()
-	{
 	}
 	
 	public void onDocWindowClosed(IDocWindow w)

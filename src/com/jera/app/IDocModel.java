@@ -12,14 +12,15 @@ package com.jera.app;
 
 import java.util.Enumeration;
 
-public interface Document
+public interface IDocModel
 {
 	public Enumeration listDocWindows();
-	public DocWindow createDocWindow();
-	public void addDocWindow(DocWindow w);
-	public void removeDocWindow(DocWindow w);
-	public boolean closeDocWindow(DocWindow w);
-	public void onDocWindowClosed(DocWindow w);
+	public IDocWindow createDocWindow();
+	public void addDocWindow(IDocWindow w);
+	public void removeDocWindow(IDocWindow w);
+	public boolean closeDocWindow(IDocWindow w);
+	public void onDocWindowClosed(IDocWindow w);
+	public void onPrint();
 //	public void loadDocument();
 	public void saveDocument();
 	public boolean isModified();

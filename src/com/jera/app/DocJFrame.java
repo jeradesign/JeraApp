@@ -13,28 +13,27 @@ package com.jera.app;
 import java.awt.*;
 import java.awt.event.*;
 
-import com.sun.java.swing.*;	// package name du jour
+import javax.swing.*;	// package name du jour
 
-public class DocJFrame extends JFrame implements DocWindow
+public class DocJFrame extends JFrame implements IDocWindow
 {
-	private Document theDoc;
+	private IDocModel theDoc;
 
-	public DocJFrame(Document aDoc)
+	public DocJFrame(IDocModel aDoc)
 	{
 		super();
 		initialize(aDoc);
 	}
 	
-	public DocJFrame(Document aDoc, String title)
+	public DocJFrame(IDocModel aDoc, String title)
 	{
 		super(title);
 		initialize(aDoc);
 	}
 
-	private void initialize(Document aDoc)
+	private void initialize(IDocModel aDoc)
 	{
 		theDoc = aDoc;
-		createMenuBar();
 		System.out.println("Adding WindowListener");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter() {
@@ -45,8 +44,14 @@ public class DocJFrame extends JFrame implements DocWindow
 			}
 		});
 	}
-	
-	public Document getDocument()
+
+	public void doLayout() {
+		createMenuBar();	// Create menubar here instead of constructor,
+							// so DocJFrame subclass is fully initialized.
+		super.doLayout();
+	}
+
+	public IDocModel getDocument()
 	{
 		return theDoc;
 	}
@@ -95,5 +100,11 @@ public class DocJFrame extends JFrame implements DocWindow
 			System.out.println("Not closing Frame...");
 			return false;
 		}
+	}
+	
+	public void paint(Graphics g)
+	{
+		Application.getApplication().hideSplash();
+		super.paint(g);
 	}
 }

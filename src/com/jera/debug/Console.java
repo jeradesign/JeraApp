@@ -98,12 +98,18 @@ public class Console
 	public Console(String dumpFilePrefix) throws IOException
 	{
 		windowName = dumpFilePrefix;
-		
-		outFileStream = new FileOutputStream(dumpFilePrefix + "Console.txt");
 		outConsoleStream = new ConsoleOutputStream();
-		SplitterOutputStream sos =
-			new SplitterOutputStream(outFileStream, outConsoleStream);
-		outPrintStream = new PrintStream(sos);
 
+		try {
+			outFileStream = new FileOutputStream(dumpFilePrefix + "Console.txt");
+		}
+		catch (IOException ioe) {
+			outPrintStream = new PrintStream(outConsoleStream);
+			ioe.printStackTrace(outPrintStream);
+			return;
+		}
+		SplitterOutputStream sos =
+		new SplitterOutputStream(outFileStream, outConsoleStream);
+		outPrintStream = new PrintStream(sos);
 	}
 }

@@ -49,17 +49,12 @@ public abstract class SDIApplication extends DocApplication
 		return new SingletonEnumeration(theWin);
 	}
 	
-	protected IDocModel doCreateDocument()
-	{
-		return new BasicDocModel(this);	// override with something more interesting!
-	}
-	protected IDocModel doOpenDocument()
-	{
-		return new BasicDocModel(this); // override with something more interesting!
-	}
-	
 	protected void doReportError(String s)
 	{
 		JOptionPane.showMessageDialog(null, s);
     }
+    
+    protected abstract IDocModel doCreateDocument();
+    
+    protected abstract IDocModel doOpenDocument();
 }

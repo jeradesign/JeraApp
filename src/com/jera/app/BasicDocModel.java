@@ -15,24 +15,24 @@ import java.io.*;
 import java.util.Enumeration;
 import java.util.Vector;
 
-import com.sun.java.swing.*;
+import javax.swing.*;
 
 import com.jera.app.*;
 import com.jera.util.*;
 
 /**
- * A simple implementation of the JeraApp Document interface.
+ * A simple implementation of the JeraApp DocModel interface.
  *
  * @author John Brewer
  * @version $Revision$, $Date$
  */
-public class BasicDocument implements Document
+public class BasicDocModel implements IDocModel
 {
 	private Vector windowList = new Vector();
 	private boolean modifiedFlag = false;
 	private DocApplication theApp;
 	
-	public BasicDocument(DocApplication app)
+	public BasicDocModel(DocApplication app)
 	{
 		theApp = app;
 	}
@@ -42,28 +42,28 @@ public class BasicDocument implements Document
 		return new VectorEnumeration(windowList);
 	}
 	
-	public void addDocWindow(DocWindow window)
+	public void addDocWindow(IDocWindow window)
 	{
 		windowList.addElement(window);
 		theApp.addDocWindow(window);
 	}
 	
-	public void removeDocWindow(DocWindow window)
+	public void removeDocWindow(IDocWindow window)
 	{
 		windowList.removeElement(window);
 		theApp.removeDocWindow(window);
 	}
 	
-	public DocWindow createDocWindow()
+	public IDocWindow createDocWindow()
 	{
-		DocWindow win;
+		IDocWindow win;
 
 		win = doCreateDocWindow();
 		addDocWindow(win);
 		return win;
 	}
 	
-	protected DocWindow doCreateDocWindow()
+	protected IDocWindow doCreateDocWindow()
 	{
 		DocJFrame win;
 		win = new DocJFrame(this, "Basic Document");	// override to something useful!
@@ -71,7 +71,7 @@ public class BasicDocument implements Document
 		return win;
 	}
 	
-	public boolean closeDocWindow(DocWindow w)
+	public boolean closeDocWindow(IDocWindow w)
 	{
 		if (/* w == theWin && */ isModified()) {
             String string1 = "Save";
@@ -98,11 +98,15 @@ public class BasicDocument implements Document
 		return true;
 	}
 	
+	public void onPrint()
+	{
+	}
+	
 	public void saveDocument()
 	{
 	}
 	
-	public void onDocWindowClosed(DocWindow w)
+	public void onDocWindowClosed(IDocWindow w)
 	{
 		removeDocWindow(w);
 	}

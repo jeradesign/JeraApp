@@ -23,7 +23,7 @@ public class Splash extends Window
 		super((parent != null) ? parent : owner );
 		splashString = appName;
 		messageString = message;
-		centerWindow(200,200);
+		centerWindow(512,256);
 		addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				dispose();

@@ -31,7 +31,7 @@ public interface IDocModel
 	public void save() throws IOException, CancelledException;
 	public void saveAs(File f) throws IOException;
 	public void saveCopyAs(File f) throws IOException;
-	public void export(OutputStream os, String mimeType);
+	public void export(File f, String mimeType) throws IOException;
 	public boolean isModified();
 	public File getFile();
 	public String getWindowTitle();

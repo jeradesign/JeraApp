@@ -34,12 +34,14 @@ public class DocJFrame extends JFrame implements IDocWindow
 	private void initialize(IDocModel aDoc)
 	{
 		theDoc = aDoc;
-		System.out.println("Adding WindowListener");
+//		System.out.println("Adding WindowListener");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener(new WindowAdapter() {
 			public void windowClosing(WindowEvent e)
 			{
+if (false) {
 				System.out.println("before requestClose()");
+}
 				requestClose();
 			}
 		});
@@ -89,15 +91,21 @@ public class DocJFrame extends JFrame implements IDocWindow
 	
 	public boolean requestClose()
 	{
+if (false) {
 		System.out.println("inside of requestClose()");
+}
 		if (theDoc.closeDocWindow(this)) {
+if (false) {
 			System.out.println("Closing Frame...");
+}
 			this.dispose();
 			theDoc.onDocWindowClosed(this);
 			return true;
 		}
 		else {
+if (false) {
 			System.out.println("Not closing Frame...");
+}
 			return false;
 		}
 	}

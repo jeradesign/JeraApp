@@ -12,9 +12,9 @@ import java.awt.*;
 import java.io.*;
 import java.util.Enumeration;
 
-import com.sun.java.swing.*;
-import com.sun.java.swing.event.*;
-import com.sun.java.swing.text.*;
+import javax.swing.*;
+import javax.swing.event.*;
+import javax.swing.text.*;
 
 import com.jera.app.*;
 import com.jera.util.SingletonEnumeration;

@@ -27,4 +27,9 @@ public class SDITextApplication extends SDIApplication
 	{
 		return new TextDocument(this);
 	}
+	
+	public String getShortApplicationName()
+	{
+		return "JeraText";
+	}
 }

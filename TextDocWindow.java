@@ -9,7 +9,9 @@
  */
 
 import java.awt.*;
-import com.sun.java.swing.*;
+import java.io.*;
+import javax.swing.*;
+import javax.swing.text.*;
 
 import com.jera.app.*;
 
@@ -17,7 +19,7 @@ public class TextDocWindow extends DocJFrame
 {
 	protected TextDocument theDocument;
 	protected JScrollPane theScrollPane;
-	protected JTextPane theEditorPane;
+	protected JEditorPane theEditorPane;
 
 	public TextDocWindow(TextDocument doc, String title)
 	{
@@ -25,7 +27,8 @@ public class TextDocWindow extends DocJFrame
 		System.out.println("entering TextDocWindow.<init>");
 		theDocument = doc;
 		this.setSize(640, 480);
-		theEditorPane = new JTextPane(doc.getTextDocument());
+		theEditorPane = new JEditorPane();
+		theEditorPane.setContentType("text/html");
 		theScrollPane = new JScrollPane(theEditorPane);
 		this.getContentPane().add(theScrollPane);
 		System.out.println("exiting TextDocWindow.<init>");
@@ -33,10 +36,20 @@ public class TextDocWindow extends DocJFrame
 	
 	public boolean requestSave()
 	{
+		EditorKit ek = theEditorPane.getEditorKit();
+		javax.swing.text.Document doc = theEditorPane.getDocument();
+		try {
+			FileOutputStream fos = new FileOutputStream("savetest.html");
+			ek.write(fos, doc, 0, doc.getLength());
+		}
+		catch (Exception e) {
+			// TODO: Report error!
+			e.printStackTrace();
+		}
 		return true;
 	}
 
-	public Document getDocument()
+	public com.jera.app.Document getDocument()
 	{
 		return theDocument;
 	}

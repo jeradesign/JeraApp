@@ -18,7 +18,7 @@ import junit.framework.*;
  *	An extension of TestCase to provide common asserts for
  *	AWT components.
  */
-public class AWTTestCase extends TestCase
+public abstract class AWTTestCase extends TestCase
 {
 	public static final int MINIMUM_REASONABLE_HEIGHT = 3;
 	public static final int MINIMUM_REASONABLE_WIDTH = 3;

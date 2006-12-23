@@ -10,12 +10,13 @@
 
 package com.jera.app;
 
-import java.awt.*;
-import java.awt.datatransfer.*;
-import java.io.*;
-import java.util.*;
-
 import com.jera.awt.Splash;
+
+import java.awt.*;
+import java.awt.datatransfer.Clipboard;
+import java.io.*;
+import java.util.Properties;
+import java.util.Vector;
 
 /**
  * A generic application base class.
